@@ -1,0 +1,7 @@
+# Netlify : build et dossier publié. Les en-têtes de sécurité sont dans public/_headers.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"

@@ -1,0 +1,221 @@
+.contact-section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  margin: auto;
+  padding: 120px 0 30px;
+  min-height: 820px;
+}
+/* scène : pleine largeur, derrière le formulaire */
+.contact-stage {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  z-index: 0;
+  background: radial-gradient(ellipse 40% 50% at 72% 48%, rgba(91, 147, 255, 0.08), transparent 70%);
+}
+.contact-stage canvas {
+  display: block;
+}
+.contact-container {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+  flex: 1;
+}
+.contact-container > * {
+  pointer-events: auto;
+}
+.contact-card {
+  position: relative;
+  width: min(560px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.contact-lead {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 46ch;
+}
+.contact-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.contact-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.contact-card label span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.contact-card input,
+.contact-card textarea {
+  font: inherit;
+  font-size: 16px;
+  color: var(--text);
+  background: rgba(11, 16, 32, 0.85);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  resize: vertical;
+  transition: border-color 0.2s, background 0.2s;
+}
+.contact-card input::placeholder,
+.contact-card textarea::placeholder {
+  color: #5f6880;
+}
+.contact-card input:focus,
+.contact-card textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+.contact-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+}
+.contact-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  background: var(--accent-strong);
+  border: none;
+  border-radius: 999px;
+  padding: 14px 26px;
+  cursor: pointer;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s;
+}
+.contact-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px -14px var(--accent);
+}
+.contact-submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.contact-status {
+  margin: 0;
+  font-size: 14px;
+  color: var(--accent);
+}
+.contact-status.error {
+  color: #ff8a7a;
+}
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin: 10px 0 0;
+  padding: 18px 0 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.contact-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--muted);
+  transition: color 0.2s;
+  max-width: 100%;
+}
+.contact-links a span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.contact-links a:hover {
+  color: var(--accent);
+}
+/* légende du globe */
+.contact-place {
+  position: absolute;
+  right: 6vw;
+  bottom: 140px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  pointer-events: none;
+}
+.contact-place svg {
+  font-size: 24px;
+  color: var(--accent);
+}
+.contact-place small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
+.contact-footer {
+  position: relative;
+  z-index: 1;
+  margin-top: 60px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.contact-footer a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media only screen and (max-width: 900px) {
+  .contact-section {
+    min-height: 0;
+    padding-top: 70px;
+  }
+  .contact-container {
+    flex: none;
+  }
+  .contact-card {
+    width: 100%;
+  }
+  .contact-stage {
+    position: relative;
+    left: auto;
+    transform: none;
+    width: 100%;
+    height: 380px;
+    order: 2;
+  }
+  .contact-place {
+    left: 0;
+    right: 0;
+    bottom: 10px;
+  }
+  .contact-footer {
+    order: 3;
+  }
+}
+@media only screen and (max-width: 560px) {
+  .contact-row {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,124 @@
+.career-section {
+  position: relative;
+  margin: 0 auto 120px;
+  padding: 140px 0 60px;
+}
+.career-container {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr);
+  gap: 60px;
+  align-items: start;
+}
+.career-head {
+  padding-top: 30px;
+}
+.career-info {
+  position: relative;
+  padding-left: 40px;
+}
+.career-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.career-info-box {
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 28px;
+  padding: 34px 0;
+  border-top: 1px solid var(--line-strong);
+}
+.career-info-box:last-child {
+  border-bottom: 1px solid var(--line-strong);
+}
+.career-year {
+  font-family: var(--font-serif);
+  font-size: 46px;
+  line-height: 1;
+  color: var(--text);
+}
+.career-info-box:last-child .career-year {
+  color: var(--accent);
+}
+.career-role h4 {
+  font-size: 21px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.career-role h5 {
+  font-size: 15px;
+  font-weight: 400;
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+.career-info-box p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 52ch;
+}
+.career-timeline {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 100%;
+  max-height: 0%;
+  background: linear-gradient(to bottom, transparent, var(--accent) 30%, var(--accent));
+}
+.career-dot {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translate(-50%, 50%);
+  background: var(--accent-strong);
+  box-shadow: 0 0 0 4px rgba(91, 147, 255, 0.18), 0 0 24px 4px rgba(91, 147, 255, 0.5);
+  animation: timeline 1.6s ease-in-out infinite;
+}
+@keyframes timeline {
+  50% {
+    box-shadow: 0 0 0 8px rgba(91, 147, 255, 0.08), 0 0 34px 8px rgba(91, 147, 255, 0.35);
+  }
+}
+@media only screen and (max-width: 1400px) {
+  .career-info-box {
+    grid-template-columns: 110px minmax(0, 1fr);
+  }
+  .career-info-box p {
+    grid-column: 2;
+  }
+}
+@media only screen and (max-width: 1025px) {
+  .career-section {
+    margin-bottom: 0;
+    padding: 100px 0 40px;
+  }
+  .career-container {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .career-head {
+    position: static;
+  }
+}
+@media only screen and (max-width: 600px) {
+  .career-info {
+    padding-left: 24px;
+  }
+  .career-info-box {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .career-info-box p {
+    grid-column: auto;
+  }
+  .career-year {
+    font-size: 36px;
+  }
+}

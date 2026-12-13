@@ -1,0 +1,29 @@
+.cursor-main {
+  --size: 0px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99;
+  pointer-events: none;
+  will-change: transform;
+  mix-blend-mode: difference;
+}
+.cursor-main::before {
+  content: "";
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  top: calc(var(--size) / -2);
+  left: calc(var(--size) / -2);
+  border-radius: 50%;
+  background: var(--accent-strong);
+  transition: width 0.3s var(--ease), height 0.3s var(--ease), top 0.3s var(--ease), left 0.3s var(--ease);
+}
+@media (pointer: fine) and (min-width: 600px) {
+  .cursor-main {
+    --size: 16px;
+  }
+  .cursor-main.cursor-disable {
+    --size: 0px;
+  }
+}

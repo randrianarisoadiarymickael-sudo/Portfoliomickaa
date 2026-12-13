@@ -1,0 +1,105 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  width: var(--cWidth);
+  max-width: var(--cMaxWidth);
+  box-sizing: border-box;
+  padding: 18px 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+}
+.navbar-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  justify-self: start;
+}
+.navbar-title:hover {
+  color: var(--text);
+}
+.navbar-mark {
+  display: block;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  transition: transform 0.4s var(--ease);
+}
+.navbar-title:hover .navbar-mark {
+  transform: rotate(-8deg);
+}
+.navbar-name {
+  display: none;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  max-width: 150px;
+}
+.header nav ul {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 5px;
+  list-style: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(8, 12, 24, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.header nav a {
+  display: block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  transition: background 0.25s;
+}
+.header nav a:hover {
+  background: var(--accent-soft);
+}
+.navbar-cv {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.25s, color 0.25s;
+}
+.navbar-cv svg {
+  font-size: 17px;
+}
+.navbar-cv:hover {
+  background: var(--accent-strong);
+  color: var(--accent-ink);
+}
+@media only screen and (max-width: 760px) {
+  .header nav {
+    display: none;
+  }
+  .header {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media only screen and (min-width: 1200px) {
+  .header {
+    padding: 26px 0;
+  }
+  .navbar-name {
+    display: block;
+  }
+  .header nav a {
+    padding: 9px 18px;
+  }
+}

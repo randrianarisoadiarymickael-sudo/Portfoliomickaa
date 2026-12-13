@@ -1,0 +1,21 @@
+.hover-link {
+  position: relative;
+  display: flex;
+  text-wrap: nowrap;
+  overflow: hidden;
+}
+.hover-in {
+  display: block;
+  position: relative;
+  transition: transform 0.35s var(--ease);
+}
+.hover-dup {
+  display: flex;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  color: var(--accent);
+}
+.hover-link:hover .hover-in {
+  transform: translateY(-100%);
+}

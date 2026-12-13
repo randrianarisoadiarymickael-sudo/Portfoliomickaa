@@ -1,0 +1,78 @@
+.intro-loader {
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 999999999;
+  background-color: var(--bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px clamp(20px, 4vw, 60px) 40px;
+  box-sizing: border-box;
+  transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1) 0.15s;
+}
+.intro-exit {
+  transform: translateY(-100%);
+}
+.intro-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.intro-mark {
+  display: block;
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+.intro-name {
+  font-size: 14px;
+  font-weight: 500;
+}
+.intro-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+.intro-role {
+  margin: 0 0 18px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.intro-percent {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(110px, 18vw, 260px);
+  line-height: 0.8;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  animation: introFade 0.8s 0.1s both;
+}
+.intro-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--line);
+}
+.intro-bar-in {
+  height: 100%;
+  background: var(--accent-strong);
+  transform-origin: left;
+  transition: transform 0.2s linear;
+}
+@keyframes introFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+@media only screen and (max-width: 600px) {
+  .intro-bottom {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+}

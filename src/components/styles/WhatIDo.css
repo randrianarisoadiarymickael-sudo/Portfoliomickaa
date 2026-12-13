@@ -1,0 +1,193 @@
+.whatIDO {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  height: 100vh;
+  width: var(--cWidth);
+  max-width: var(--cMaxWidth);
+  margin: auto;
+  z-index: 9;
+}
+.what-box {
+  width: 50%;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 9;
+}
+.what-box .section-head {
+  margin-right: 34%;
+  margin-bottom: 80px;
+}
+.what-box-in {
+  flex-direction: column;
+  gap: 12px;
+  height: 500px;
+  margin-left: 160px;
+  position: relative;
+  display: none;
+}
+.what-content {
+  width: 460px;
+  min-height: calc(50% - 6px);
+  height: 33%;
+  box-sizing: border-box;
+  padding: 30px 32px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, var(--surface-2), var(--surface) 60%);
+  overflow: hidden;
+  transition: min-height 0.55s var(--ease), padding 0.55s var(--ease), border-color 0.3s;
+  cursor: default;
+}
+.what-noTouch:hover,
+.what-content-active {
+  min-height: calc(67% - 6px);
+  border-color: rgba(91, 147, 255, 0.45);
+}
+.what-noTouch:hover ~ .what-content,
+.what-box-in:hover .what-noTouch:not(:hover),
+.what-content.what-sibling {
+  min-height: calc(33% - 6px);
+  padding-top: 22px;
+  padding-bottom: 22px;
+}
+.what-content-in {
+  height: 100%;
+  opacity: 0;
+  animation: whatIn 0.8s 0.4s var(--ease) forwards;
+}
+@keyframes whatIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.what-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.what-content h3 {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+.what-content p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 14px 0 18px;
+  max-width: 44ch;
+}
+.what-arrow {
+  position: relative;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  transition: background 0.3s, border-color 0.3s, transform 0.5s var(--ease);
+}
+.what-arrow::before {
+  content: "";
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.what-noTouch:hover .what-arrow,
+.what-content-active .what-arrow {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: var(--accent-ink);
+  transform: rotate(180deg);
+}
+.what-content-flex {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.what-tags {
+  font-size: 13px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.03);
+}
+.what-noTouch:hover .what-tags,
+.what-content-active .what-tags {
+  border-color: rgba(91, 147, 255, 0.3);
+}
+
+@media only screen and (max-width: 1400px) {
+  .what-box-in {
+    margin-left: 60px;
+    height: 440px;
+  }
+  .what-content {
+    width: 400px;
+    padding: 24px 26px;
+  }
+  .what-content h3 {
+    font-size: 26px;
+  }
+}
+@media only screen and (max-width: 1024px) {
+  .whatIDO {
+    height: auto;
+    padding: 80px 0 40px;
+  }
+  .what-box-in {
+    display: flex;
+    margin-left: 0;
+    height: 480px;
+  }
+  .what-content {
+    width: 480px;
+  }
+}
+@media only screen and (max-width: 900px) {
+  .whatIDO {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .what-box {
+    width: 560px;
+    max-width: 100%;
+    margin: 0 auto;
+    justify-content: flex-start;
+  }
+  .what-box .section-head {
+    margin: 0 0 36px;
+  }
+  .what-box-in {
+    width: 100%;
+    height: auto;
+  }
+  .what-content,
+  .what-noTouch:hover,
+  .what-content-active,
+  .what-noTouch:hover ~ .what-content,
+  .what-box-in:hover .what-noTouch:not(:hover),
+  .what-content.what-sibling {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 24px;
+  }
+}
